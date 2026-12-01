@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "info.patricksimpson.camp",
+    "sha256_cert_fingerprints": ["A7:D3:D8:CF:77:7D:5E:DF:F8:88:57:56:0E:2B:73:06:2B:66:23:23:E0:E4:BE:DB:A6:B0:68:94:EB:2B:A2:8B"]
+  }
+}]
