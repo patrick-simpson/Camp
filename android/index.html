@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<meta name="theme-color" content="#f5efe2">
+<title>LACC Camp for Android</title>
+<style>
+  :root { color-scheme: light dark; --paper: #f5efe2; --sheet: #fffdf8; --ink: #1b1f3b; --ink2: #4b5070; --blue: #3d4cf5; --line: #e2dccd; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #0c1030; --sheet: #161b45; --ink: #f2f3ff; --ink2: #c3c7e6; --blue: #8f9bff; --line: #2a3066; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .head img { width: 72px; height: 72px; border-radius: 18px; flex: none; }
+  h1 { font-size: 1.75rem; line-height: 1.15; margin: 0; }
+  .sub { margin: .25rem 0 0; color: var(--ink2); }
+  .get { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: .75rem 1.25rem; border-radius: 14px;
+         background: var(--blue); color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  @media (prefers-color-scheme: dark) { .get { color: #0c1030; } }
+  .small { color: var(--ink2); font-size: .9rem; margin: .5rem 0 0; text-align: center; }
+  .card { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.25rem; margin-top: 1.75rem; }
+  h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+  ol, ul { margin: 0; padding-left: 1.3rem; }
+  li { margin: .4rem 0; }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <img src="../images/app-icon/icon-192.png" alt="">
+    <div>
+      <h1>LACC Camp for Android</h1>
+      <p class="sub">Live scores, standings and the week's schedule.</p>
+    </div>
+  </div>
+
+  <a class="get" href="LACC-Camp.apk" download>Download the app</a>
+  <p class="small">Version 1.0.0 · 1.2 MB · Android 7.0 or newer</p>
+
+  <section class="card">
+    <h2>How to install it</h2>
+    <ol>
+      <li>Tap <strong>Download the app</strong> above.</li>
+      <li>Open the file when the download finishes.</li>
+      <li>If your phone says it can't install apps from this source, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back.</li>
+      <li>Tap <strong>Install</strong>, then <strong>Open</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Good to know</h2>
+    <ul>
+      <li>Your phone may warn that the app isn't from the Play Store. That's expected: LACC Camp is shared here directly.</li>
+      <li>The app keeps itself up to date. You only install it once.</li>
+      <li>Sign in the same way you do on the website. A director approves new people.</li>
+      <li>On an iPhone, open <a href="../">camp.patricksimpson.info</a> in Safari, tap Share, then <strong>Add to Home Screen</strong>.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
