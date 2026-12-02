@@ -30,9 +30,9 @@ const STORAGE_KEY = lsKey('campScoreboardV2'); // per-camp; junior stays the bar
 // updated" line in the footer. There's no build step here to stamp this
 // automatically, so it's a manual step alongside the ?v=N cache-bust
 // bump in index.html (six assets share the number — see CLAUDE.md).
-const CODE_UPDATED_AT = '2026-11-10T00:57:38Z';
+const CODE_UPDATED_AT = '2026-12-02T00:40:06Z';
 // Shown in the footer; bump together with the ?v= cache-busters in index.html.
-const APP_VERSION = 218;
+const APP_VERSION = 219;
 
 // "What's new" notes (owner's answer of Nov 9, 2026, item 9; engine under "What's new notes" below, design in CLAUDE.md). Each
 // entry is a short, plain-English note about a change people would notice. A note is LIVE for ONE HOUR from its `at`, by the
@@ -46,13 +46,14 @@ const APP_VERSION = 218;
 // THE DEPLOY sets `WHATS_NEW_SHIPPED_AT` (the one `at` every note of this deploy carries) to the deploy's UTC time, the same
 // moment as CODE_UPDATED_AT, and MOVES every note whose hour is over out of CHANGES and into WHATS_NEW_RETIRED (ids only), so an
 // id is never reused (the lint in tests/whats-new.test.js checks both lists).
-const WHATS_NEW_SHIPPED_AT = '2026-11-10T00:57:38Z';
+const WHATS_NEW_SHIPPED_AT = '2026-12-02T00:40:06Z';
 const CHANGES = [
-  { id: 'big-screen-logos', at: WHATS_NEW_SHIPPED_AT, for: 'directors', needs: ['reveal', 'setup'], text: 'A team’s photo and picked colour now show on the big screen.', show: { to: 'teams', where: 'the Teams screen' } },
+  { id: 'install-camp', at: WHATS_NEW_SHIPPED_AT, for: 'everyone', needs: ['install'], text: 'Put Camp on your home screen from More, under This phone.', show: { to: 'install', where: 'Install Camp in More' } },
 ];
 const WHATS_NEW_RETIRED = Object.freeze([
   'four-tabs', 'score-from-games', 'games-tab-results', 'reveal-remote', 'chat-tab', 'tell-everyone', 'phone-alerts',
   'award-points', 'reveal-on-now', 'set-up-the-week', 'preview-counselor', 'days-and-backup', 'new-year-setup', 'remove-tells-followers',
+  'big-screen-logos',
 ]);
 
 // ── Sign-in & roles (Firebase Authentication) ────────────────────
@@ -12683,6 +12684,7 @@ const WHATS_NEW_NEEDS = {
   award: () => toolMayOpen('award'),
   setup: () => canEdit() && typeof setupOnOpen === 'function',
   'schedule-alerts': () => typeof pushScheduleAlertOffered === 'function' && pushScheduleAlertOffered(),
+  install: () => installMode() !== null,
 };
 // "Show me": where a note may take the person, through the shell's own doors. `ok` says this phone may open it right now.
 const WHATS_NEW_SHOW = {
@@ -12695,6 +12697,8 @@ const WHATS_NEW_SHOW = {
   setup: { ok: () => WHATS_NEW_NEEDS.setup(), go: () => openBuilder() },
   // Set up the week's Teams screen, where a director picks a team's photo and colour (Back goes to the hub, then home).
   teams: { ok: () => WHATS_NEW_NEEDS.setup(), go: () => openBuilder(undefined, 'teams') },
+  // More's Install Camp row (This phone), while this phone can install Camp.
+  install: { ok: () => WHATS_NEW_NEEDS.install(), go: () => showTab('more') },
   // The hub's ⋯ menu itself (the owner's new-year row lives there): the builder first, then its sheet over it.
   'setup-menu': {
     ok: () => WHATS_NEW_NEEDS.setup() && typeof setupSheet === 'function',
@@ -14681,6 +14685,69 @@ function renderMore() {
   renderMoreTeamRow();
   updateAccountRow();
   renderMoreFoot();
+  renderInstallRow();
+}
+
+// ── Install Camp (More → This phone) ───────────────────────────────
+// Chrome (Android, desktop) fires `beforeinstallprompt` when Camp can be
+// installed; we keep the event and offer it from our own row instead of the
+// browser's banner. An iPhone has no such event: Safari's Share → Add to Home
+// Screen is the only way, so the row says how. Already running installed
+// (display-mode standalone: the home-screen app and the Android app both
+// report it) → no row. Device-local, nothing stored.
+const installApp = { prompt: null };
+function installIsStandalone() {
+  try {
+    if (navigator.standalone === true) return true;
+    return typeof matchMedia === 'function' &&
+      (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches);
+  } catch (e) { return false; }
+}
+function installIsIos() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+// 'prompt' (Chrome can install now) | 'ios' (say how) | null (no row)
+function installMode() {
+  if (installIsStandalone()) return null;
+  if (installApp.prompt) return 'prompt';
+  if (installIsIos()) return 'ios';
+  return null;
+}
+function renderInstallRow() {
+  const row = document.getElementById('install-row');
+  if (!row) return;
+  const mode = installMode();
+  setHiddenIfChanged(row, !mode);
+  const sub = document.getElementById('install-sub');
+  if (sub && mode) setTextIfChanged(sub, mode === 'ios' ? 'Add it to your home screen' : 'Opens full screen from your home screen');
+}
+async function installTap() {
+  const mode = installMode();
+  if (mode === 'ios') {
+    showToast('Tap the Share button, then Add to Home Screen.', { duration: 8000 });
+    return;
+  }
+  const p = installApp.prompt;
+  if (!p) { renderInstallRow(); return; }
+  installApp.prompt = null; // an install offer can be shown once; Chrome sends a new one later if it is declined
+  try {
+    p.prompt();
+    await p.userChoice;
+  } catch (e) { /* the browser withdrew the offer */ }
+  renderInstallRow();
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installApp.prompt = e;
+    renderInstallRow();
+  });
+  window.addEventListener('appinstalled', () => {
+    installApp.prompt = null;
+    renderInstallRow();
+    showToast('Camp is on your home screen now.');
+  });
 }
 
 function wireMore() {
@@ -14689,6 +14756,7 @@ function wireMore() {
   on('#schedule-row', () => openSchedule());
   on('#verse-row', (e) => shellSheetOpen('verse', e.currentTarget));
   on('#cleanup-row', (e) => shellSheetOpen('cleanup', e.currentTarget));
+  on('#install-row', () => installTap());
   on('[data-more-team-open]', (e) => openTeamSheet(e.currentTarget));
   on('[data-more-team-change]', () => { if (CAMP.features.electives) openIdentityPicker(); else signOutAndClear(); });
   const hdrId = document.getElementById('hdr-id');

@@ -731,7 +731,7 @@ never rebuilds a segmented control under a finger.
   **Award points** are built by Step 24's design pass (`#tell-row`, `#award-row`,
   hidden until their takeovers are wired: see "Director tools")), Camp (**Full schedule**, **Memory verse**, **Meal cleanup** — the last
   two are reading SHEETS holding the day-by-day content and the directors' award
-  buttons, `#verse-body` / `#cleanup-body`), This phone (**Alerts**, Appearance,
+  buttons, `#verse-body` / `#cleanup-body`), This phone (**Alerts**, **Install Camp** (`#install-row`, `renderInstallRow` / `installTap`: shown only while Chrome offers its install (`beforeinstallprompt`, kept and replayed from the row) or on an iPhone, where a tap says "Share, then Add to Home Screen"; never once Camp runs installed, `display-mode: standalone`, which the Android app at /android reports too), Appearance,
   Your team), Switch camp (accounts on both camps' lists), Fun, Account, footer
   (`renderMoreFoot`: "v197 · data updated … · N phones have Camp open", which
   replaced the page footer). Theme, Calm motion and Camp are `.seg` radio-groups:

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
 <meta name="theme-color" content="#f5efe2">
-<title>Camp for Android</title>
+<title>Put Camp on your phone</title>
 <style>
   :root { color-scheme: light dark; --paper: #f5efe2; --sheet: #fffdf8; --ink: #1b1f3b; --ink2: #4b5070; --blue: #3d4cf5; --line: #e2dccd; }
   @media (prefers-color-scheme: dark) {
@@ -27,6 +27,10 @@
   ol, ul { margin: 0; padding-left: 1.3rem; }
   li { margin: .4rem 0; }
   a { color: var(--blue); }
+  .note { margin: 0 0 .9rem; color: var(--ink2); }
+  .get.alt { background: transparent; color: var(--blue); border: 2px solid var(--blue); min-height: 48px; font-size: 1rem; }
+  @media (prefers-color-scheme: dark) { .get.alt { color: var(--blue); } }
+  .steps { margin-top: .9rem; }
 </style>
 </head>
 <body>
@@ -34,33 +38,50 @@
   <div class="head">
     <img src="../images/app-icon/icon-192.png" alt="">
     <div>
-      <h1>Camp for Android</h1>
-      <p class="sub">Live scores, standings and the week's schedule.</p>
+      <h1>Put Camp on your phone</h1>
+      <p class="sub">Live scores, standings and the week's schedule, one tap from your home screen.</p>
     </div>
   </div>
 
-  <a class="get" href="Camp.apk" download>Download the app</a>
-  <p class="small">Version 1.1.0 · 2.3 MB · Android 7.0 or newer</p>
+  <a class="get" href="../">Open Camp</a>
+  <p class="small">Then install it from your browser, as below.</p>
 
   <section class="card">
-    <h2>How to install it</h2>
+    <h2>Android (Chrome)</h2>
     <ol>
-      <li>Tap <strong>Download the app</strong> above.</li>
-      <li>Open the file when the download finishes.</li>
-      <li>If your phone says it can't install apps from this source, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back.</li>
-      <li>Tap <strong>Install</strong>, then <strong>Open</strong>.</li>
+      <li>Tap <strong>Open Camp</strong> above and sign in.</li>
+      <li>Go to <strong>More</strong>, then tap <strong>Install Camp</strong> under This phone. Or tap Chrome's <strong>⋮</strong> menu, then <strong>Install app</strong> (some phones say <strong>Add to Home screen</strong>).</li>
+      <li>Camp appears with your other apps and opens full screen.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>iPhone (Safari)</h2>
+    <ol>
+      <li>Tap <strong>Open Camp</strong> above.</li>
+      <li>Tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>.</li>
     </ol>
   </section>
 
   <section class="card">
     <h2>Good to know</h2>
     <ul>
-      <li>Your phone may warn that the app isn't from the Play Store. That's expected: Camp is shared here directly.</li>
-      <li>Everything inside the app keeps itself up to date, so you don't need to reinstall it for new features.</li>
-      <li>Installed an earlier version? Download it again to get the new campfire icon. It installs over the old one and keeps you signed in.</li>
+      <li>Camp keeps itself up to date, icon and all. You only install it once.</li>
       <li>Sign in the same way you do on the website. A director approves new people.</li>
-      <li>On an iPhone, open <a href="../">camp.patricksimpson.info</a> in Safari, tap Share, then <strong>Add to Home Screen</strong>.</li>
+      <li>Phone alerts work from the installed app too: turn them on in More, then Alerts.</li>
     </ul>
+  </section>
+
+  <section class="card">
+    <h2>Prefer a downloaded app?</h2>
+    <p class="note">Android only. It does the same job, but your phone will warn that it isn't from the Play Store, and a new icon means downloading it again.</p>
+    <a class="get alt" href="Camp.apk" download>Download Camp.apk</a>
+    <p class="small">Version 1.1.0 · 2.3 MB · Android 7.0 or newer</p>
+    <ol class="steps">
+      <li>Open the file when the download finishes.</li>
+      <li>If your phone says it can't install apps from this source, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back.</li>
+      <li>Tap <strong>Install</strong>, then <strong>Open</strong>.</li>
+    </ol>
   </section>
 </main>
 </body>

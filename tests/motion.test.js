@@ -880,9 +880,10 @@ test('no code path reads matchMedia for motion any more: JOY_REDUCED and the raw
     assert.notOk(/prefers-reduced-motion/.test(src), f + ' reads the OS setting itself');
     assert.notOk(/JOY_REDUCED/.test(src), f + ' still has the load-time const');
   });
-  // what is left of matchMedia in app.js is colour scheme (and nothing else)
+  // what is left of matchMedia in app.js is colour scheme and, for More's Install Camp row, whether Camp already runs
+  // installed (display-mode); never motion
   const left = [...strip(readFixture('../app.js')).matchAll(/matchMedia\(['"]([^'"]+)['"]\)/g)].map((m) => m[1]);
-  assert.ok(left.length > 0 && left.every((q) => q.includes('prefers-color-scheme')), 'only colour scheme: ' + left.join(', '));
+  assert.ok(left.length > 0 && left.every((q) => q.includes('prefers-color-scheme') || /^\(display-mode: [a-z-]+\)$/.test(q)), 'only colour scheme and display mode: ' + left.join(', '));
   // the TV page has no switch and keeps honouring the OS setting itself (redesign §10.4)
   assert.ok(/prefers-reduced-motion/.test(readFixture('../current-standings.js')));
 });
